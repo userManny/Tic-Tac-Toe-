@@ -1,0 +1,33 @@
+.board{
+    display: grid;
+    grid-template-columns: repeat(3,60px);
+    gap: 0;
+}
+
+.cell{
+    width: 60px;
+    height: 60px;
+   
+    display: flex;
+    justify-content: center;
+    align-items: center ;
+
+}
+
+.cell:nth-child(1),
+.cell:nth-child(2),
+.cell:nth-child(4),
+.cell:nth-child(5),
+.cell:nth-child(7),
+.cell:nth-child(8){
+    border-right: 2px solid black;
+}
+
+.cell:nth-child(1),
+.cell:nth-child(2),
+.cell:nth-child(3),
+.cell:nth-child(4),
+.cell:nth-child(5),
+.cell:nth-child(6){
+    border-bottom: 2px solid black;
+}
