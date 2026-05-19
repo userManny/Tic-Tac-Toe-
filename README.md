@@ -1,6 +1,6 @@
 
 
-- 🔗 [Live App](https://e-corp-network.vercel.app/)
+- 🔗 [Live App](https://tic-tac-toe-delta-ruby-92.vercel.app/)
 - 💻 [GitHub Repo](hhttps://github.com/userManny/Tic-Tac-Toe-)
 
 # Tic Tac Toe Game 🎮
@@ -14,6 +14,17 @@ A modern Tic Tac Toe game built using React.js with:
 - 🧠 Unbeatable AI
 
 ---
+
+## 📸 Preview
+
+### Dashboard
+![Dashboard](./public/Screenshots/Dashboard.png)
+
+### AI Mode
+![Users Page](./public/Screenshots/AI-Mode.png)
+
+### Two Player Mode
+![Users Card](./public/Screenshots/TwoPlayerMode.png)
 
 # 🚀 Features
 
