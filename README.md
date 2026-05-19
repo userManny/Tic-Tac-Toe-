@@ -1,7 +1,7 @@
 
 
 - 🔗 [Live App](https://tic-tac-toe-delta-ruby-92.vercel.app/)
-- 💻 [GitHub Repo](hhttps://github.com/userManny/Tic-Tac-Toe-)
+- 💻 [GitHub Repo](https://github.com/userManny/Tic-Tac-Toe-)
 
 # Tic Tac Toe Game 🎮
 
