@@ -66,23 +66,50 @@ function handleReset(){
 }
   return(
     <>
-    <h1>Tic Tac Toe Game</h1>
+    <div className="game-container">
 
-    {winner ? `Winner is ${winner}`
-            : isDraw ? `Match is Draw`
-                     : `Turn : ${isXTurn ? "X" :"O"}`}
+            <h1 className="game-title">
+                Two Player Mode
+            </h1>
 
-    <div className="board">
-        {board.map((cell,index)=>(
-            <div className="cell" 
-                 key={index}
-                 onClick={()=>handleClick(index)}>
-                    {cell}
-                 </div>
-        ))}
-    </div>
+            <h2 className="status">
 
-    <button className="reset-btn" onClick={handleReset}>Reset Game</button>
+                {
+                    winner
+                    ? `Winner : ${winner}`
+
+                    : isDraw
+                    ? "Match Draw"
+
+                    : `Turn : ${isXTurn ? "X" : "O"}`
+                }
+
+            </h2>
+
+            <div className="board">
+
+                {board.map((cell,index)=>(
+
+                    <div
+                        className="cell"
+                        key={index}
+                        onClick={()=>handleClick(index)}
+                    >
+                        {cell}
+                    </div>
+
+                ))}
+
+            </div>
+
+            <button
+                className="reset-btn"
+                onClick={handleReset}
+            >
+                Reset Game
+            </button>
+
+        </div>
     </>
   )
 

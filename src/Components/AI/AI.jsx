@@ -9,54 +9,88 @@ function AI(){
  const [isAIThinking,setIsAIThinking]=useState(false);  // to avoid player move when AI is thinking
 
 
+function minmax(board,depth,isAITurn){
+   // Base cases
+  const result =checkResult(board);
+  if(result==="O") return 10-depth;
+  if(result==="X") return depth-10;
+  if(result==="Draw") return 0;
 
+  if(isAITurn){
 
- function findWinningMove(board,player){
-   const winningPattern=[
-      [0,1,2],
-      [3,4,5],
-      [6,7,8],
+   let bestScore = -Infinity;
 
-      [0,3,6],
-      [1,4,7],
-      [2,5,8],
+   const emptyCells = board
+      .map((cell,ind)=> cell===null ? ind : null)
+      .filter(cell=>cell!==null);
 
-      [0,4,8],
-      [2,4,6]
-   ]
-   for (let pattern of winningPattern){
-      const [a,b,c]=pattern;
+   for(let cell of emptyCells){
 
-      if(!board[a] && board[b]===player && board[c]===player)
-         return a;
-      else if(!board[b] && board[a]===player && board[c]===player)
-         return b;
-      else if(!board[c] && board[a]===player && board[b]===player)
-         return c;
+      const newBoard = [...board];
+
+        newBoard[cell] = "O";
+
+     const score = minmax(newBoard,depth+1,false);
+
+      bestScore = Math.max(bestScore,score);
    }
-   return null;
- }
+
+   return bestScore;
+}
+
+else{
+
+   let bestScore = Infinity;
+
+   const emptyCells = board
+      .map((cell,ind)=> cell===null ? ind : null)
+      .filter(cell=>cell!==null);
+
+   for(let cell of emptyCells){
+
+      const newBoard = [...board];
+
+      newBoard[cell] = "X";
+
+      const score = minmax(newBoard,depth+1,true);
+
+      bestScore = Math.min(bestScore,score);
+   }
+
+   return bestScore;
+}
+  return 0;
+}
+
+function findBestMove(board){
+
+   let bestScore = -Infinity;
+   let bestMove = null;
+
+   const emptyCells = board
+      .map((cell,ind)=> cell===null ? ind : null)
+      .filter(cell=>cell!==null);
+
+   for(let cell of emptyCells){
+
+   const newBoard = [...board];
+
+   newBoard[cell] = "O";
+
+   const score = minmax(newBoard,0,false);
+
+   if(score > bestScore){
+
+      bestScore = score;
+      bestMove = cell;
+   }
+}
+    console.log(bestMove,bestScore);
+   return bestMove;
+}
 
 
- function findCorner(board){
-   const corners=[0,2,6,8];
 
-   const emptyCorners=corners.filter(ind=>board[ind]===null);
-
-   if(emptyCorners.length===0) return null;  // no corner is avilable
-
-   return emptyCorners[Math.floor(Math.random()*emptyCorners.length)]
- }
-
- function findEdge(board){
-   const edges=[1,3,5,7];
-   
-   const emptyEdges=edges.filter(ind=>board[ind]===null);
-
-   if(emptyEdges.length ===0) return null;
-
-   return emptyEdges[Math.floor(Math.random()*emptyEdges.length)];
- }
 
 
  function handleClick(ind){
@@ -81,63 +115,19 @@ function AI(){
   // AI move after delay
   setIsAIThinking(true); // now AI starts thinking for move
   setTimeout(()=>{
+     let indexForAI=findBestMove(newBoard);
+    const updatedBoard = [...newBoard];
 
-   let indexForAI = null;
-
-   // checking if AI winning 
-   if(findWinningMove(newBoard,"O") !== null){
-
-      indexForAI = findWinningMove(newBoard,"O");
-
-   }
-
-   // Checking if Player is winning to block it 
-   else if(findWinningMove(newBoard,"X") !== null){
-
-      indexForAI = findWinningMove(newBoard,"X");
-
-   }
-
-   // checking center 
-   else if(newBoard[4]===null){
-      indexForAI=4;
-   }
-
-   // checking corner 
-    else if(findCorner(newBoard)!==null){
-      indexForAI=findCorner(newBoard);
-    }
-
-
-    // checking edges
-    else if(findEdge(newBoard)!==null){
-      indexForAI=findEdge(newBoard);
-    }
-
-   // Random move
-   else{
-
-      const emptyCells = newBoard
-         .map((cell,ind)=> cell===null ? ind : null)
-         .filter(cell=>cell!==null);
-
-      if(emptyCells.length > 0){
-
-         indexForAI =
-           emptyCells[Math.floor(Math.random()*emptyCells.length)];
-      }
-   }
-
-   // place AI move
-   if(indexForAI !== null){
-      newBoard[indexForAI] = "O";
-   }
+    if(indexForAI !== null){
+   updatedBoard[indexForAI] = "O";
+       }
+    
 
    // update board
-   setBoard([...newBoard]);
+   setBoard(updatedBoard);
 
    // check result
-   result = checkResult(newBoard);
+   result = checkResult(updatedBoard);
 
    if(result){
       setWinner(result);
@@ -194,20 +184,34 @@ function AI(){
 
 
  return(
-  <>
-    <h2>Tic Tac Toe AI Mode</h2>
+    <>
+    
+  <div className="game-container">
 
-    <h2>
-      {winner &&
-        (winner==="Draw"
-          ? "Match is draw"
-          : `Winner is ${winner}`)
+    <h1 className="game-title">
+      AI Mode
+    </h1>
+
+    <h2 className="status">
+
+      {
+        winner
+        ? winner === "Draw"
+          ? "Match Draw"
+          : `Winner : ${winner}`
+
+        : isAIThinking
+        ? "AI is Thinking..."
+
+        : "Your Turn"
       }
+
     </h2>
 
     <div className="board">
 
       {board.map((cell,ind)=>(
+
         <div
           className="cell"
           key={ind}
@@ -215,13 +219,21 @@ function AI(){
         >
           {cell}
         </div>
+
       ))}
 
     </div>
 
-    <button onClick={handleReset}>Reset Game</button>
+    <button
+      className="reset-btn"
+      onClick={handleReset}
+    >
+      Reset Game
+    </button>
+
+  </div>
   </>
- );
+);
 
 }
 

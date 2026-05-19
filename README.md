@@ -1,16 +1,172 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+- 🔗 [Live App](https://e-corp-network.vercel.app/)
+- 💻 [GitHub Repo](hhttps://github.com/userManny/Tic-Tac-Toe-)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# Tic Tac Toe Game 🎮
 
-## React Compiler
+A modern Tic Tac Toe game built using React.js with:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🤖 AI Mode (Minimax Algorithm)
+- 👥 Two Player Mode
+- ✨ Modern Neon UI
+- ⚡ Smooth Animations
+- 🧠 Unbeatable AI
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# 🚀 Features
+
+## 👥 Two Player Mode
+- Play with a friend locally
+- Turn indicator
+- Winner detection
+- Draw detection
+- Reset game option
+
+---
+
+## 🤖 AI Mode
+- Play against an unbeatable AI
+- Built using the Minimax Algorithm
+- AI evaluates future game states
+- Depth-based scoring for smarter gameplay
+- AI thinking delay for realistic feel
+
+---
+
+# 🧠 AI Logic
+
+The AI uses the **Minimax Algorithm** to:
+
+- Simulate all possible future moves
+- Evaluate best outcomes
+- Block player wins
+- Choose optimal moves
+- Never lose
+
+### Score System
+
+```js
+if(result==="O") return 10-depth;
+if(result==="X") return depth-10;
+if(result==="Draw") return 0;
+```
+#### This allows the AI to:
+
+- Prefer faster wins
+- Delay losses
+- Play optimally
+
+# 🛠️ Tech Stack
+
+- React.js
+- JavaScript
+- CSS3
+
+---
+
+# 📂 Project Structure
+
+```bash
+src/
+│
+├── Components/
+│   ├── AI/
+│   │   ├── AI.jsx
+│   │   └── AI.css
+│   │
+│   ├── TwoPlayer/
+│   │   ├── TwoPlayer.jsx
+│   │   └── TwoPlayer.css
+│
+├── App.jsx
+├── App.css
+└── main.jsx
+```
+
+---
+
+# 🎨 UI Features
+
+- Dark Neon Theme
+- Responsive Layout
+- Hover Effects
+- Glow Animations
+- Smooth Transitions
+
+---
+
+# 📸 Game Modes
+
+## AI Mode
+Play against an unbeatable AI powered by Minimax.
+
+## Two Player Mode
+Classic Tic Tac Toe for two players.
+
+---
+
+# ▶️ Getting Started
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/userManny/Tic-Tac-Toe-.git
+```
+
+---
+
+## 2. Navigate to Project
+
+```bash
+cd tic-tac-toe
+```
+
+---
+
+## 3. Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 4. Run Development Server
+
+```bash
+npm run dev
+```
+
+---
+
+# 📚 Concepts Learned
+
+This project helped in learning:
+
+- React State Management
+- Conditional Rendering
+- Component Architecture
+- Recursion
+- Backtracking
+- Minimax Algorithm
+- Game Tree Search
+- AI Decision Making
+
+---
+
+# 🔥 Future Improvements
+
+- Winning line highlight
+- Sound effects
+- Difficulty levels
+- Scoreboard
+- Mobile responsiveness improvements
+- React Router integration
+- Online multiplayer
+
+---
+
+# 👨‍💻 Author
+**Maneesh Kumar**
